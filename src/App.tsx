@@ -3,210 +3,9 @@ import {
   ShoppingCart, Search, User, Menu, X, Phone, 
   Star, Truck, Shield, Award 
 } from 'lucide-react';
-
-interface PricingTier {
-  min: number;
-  max: number | null;
-  price: number;
-}
-
-interface Product {
-  id: number;
-  name: string;
-  category: string;
-  image: string;
-  images: string[];
-  moq: number;
-  tiers: PricingTier[];
-  rating: number;
-  reviews: number;
-  stock: number;
-  description: string;
-  material: string;
-  colors: string[];
-  sizes: string[];
-  occasion: string;
-}
-
-interface CartItem {
-  productId: number;
-  quantity: number;
-  selectedColor: string;
-  selectedSize: string;
-  price: number;
-}
-
-const INITIAL_PRODUCTS: Product[] = [
-  {
-    id: 1,
-    name: "Stiletto Block Heels",
-    category: "Heels",
-    image: "https://picsum.photos/id/1015/300/300",
-    images: ["https://picsum.photos/id/1015/600/600", "https://picsum.photos/id/102/600/600"],
-    moq: 50,
-    tiers: [
-      { min: 50, max: 99, price: 185 },
-      { min: 100, max: 199, price: 165 },
-      { min: 200, max: null, price: 145 }
-    ],
-    rating: 4.5,
-    reviews: 124,
-    stock: 450,
-    description: "Premium synthetic leather block heels perfect for parties and office wear.",
-    material: "Synthetic Leather",
-    colors: ["Black", "Nude", "Red"],
-    sizes: ["3-8 Set"],
-    occasion: "Party, Office"
-  },
-  {
-    id: 2,
-    name: "Classic Ballet Flats",
-    category: "Flats",
-    image: "https://picsum.photos/id/106/300/300",
-    images: ["https://picsum.photos/id/106/600/600", "https://picsum.photos/id/107/600/600"],
-    moq: 50,
-    tiers: [
-      { min: 50, max: 99, price: 95 },
-      { min: 100, max: 199, price: 85 },
-      { min: 200, max: null, price: 75 }
-    ],
-    rating: 4.2,
-    reviews: 89,
-    stock: 320,
-    description: "Comfortable everyday flats with cushioned insoles.",
-    material: "Vegan Leather",
-    colors: ["Beige", "Black", "Brown"],
-    sizes: ["3-8 Set"],
-    occasion: "Casual, Office"
-  },
-  {
-    id: 3,
-    name: "Strappy Fashion Sandals",
-    category: "Sandals",
-    image: "https://picsum.photos/id/160/300/300",
-    images: ["https://picsum.photos/id/160/600/600", "https://picsum.photos/id/201/600/600"],
-    moq: 50,
-    tiers: [
-      { min: 50, max: 99, price: 135 },
-      { min: 100, max: 199, price: 120 },
-      { min: 200, max: null, price: 105 }
-    ],
-    rating: 4.7,
-    reviews: 203,
-    stock: 680,
-    description: "Trendy strappy sandals with comfortable footbed.",
-    material: "Faux Leather",
-    colors: ["Gold", "Silver", "Tan"],
-    sizes: ["3-8 Set"],
-    occasion: "Casual, Party"
-  },
-  {
-    id: 4,
-    name: "Memory Foam Slippers",
-    category: "Slippers",
-    image: "https://picsum.photos/id/201/300/300",
-    images: ["https://picsum.photos/id/201/600/600", "https://picsum.photos/id/29/600/600"],
-    moq: 50,
-    tiers: [
-      { min: 50, max: 99, price: 65 },
-      { min: 100, max: 199, price: 58 },
-      { min: 200, max: null, price: 49 }
-    ],
-    rating: 4.8,
-    reviews: 312,
-    stock: 1250,
-    description: "Ultra comfortable indoor slippers with anti-slip soles.",
-    material: "Soft Fabric",
-    colors: ["Pink", "Blue", "Grey"],
-    sizes: ["Free Size"],
-    occasion: "Home"
-  },
-  {
-    id: 5,
-    name: "Embroidered Juttis",
-    category: "Ethnic",
-    image: "https://picsum.photos/id/211/300/300",
-    images: ["https://picsum.photos/id/211/600/600", "https://picsum.photos/id/133/600/600"],
-    moq: 50,
-    tiers: [
-      { min: 50, max: 99, price: 175 },
-      { min: 100, max: 199, price: 155 },
-      { min: 200, max: null, price: 135 }
-    ],
-    rating: 4.4,
-    reviews: 76,
-    stock: 210,
-    description: "Traditional embroidered ethnic juttis with leather sole.",
-    material: "Fabric & Leather",
-    colors: ["Maroon", "Gold", "Navy"],
-    sizes: ["3-8 Set"],
-    occasion: "Ethnic Wear, Festive"
-  },
-  {
-    id: 6,
-    name: "Kitten Heel Pumps",
-    category: "Heels",
-    image: "https://picsum.photos/id/29/300/300",
-    images: ["https://picsum.photos/id/29/600/600", "https://picsum.photos/id/30/600/600"],
-    moq: 50,
-    tiers: [
-      { min: 50, max: 99, price: 155 },
-      { min: 100, max: 199, price: 140 },
-      { min: 200, max: null, price: 125 }
-    ],
-    rating: 4.3,
-    reviews: 145,
-    stock: 390,
-    description: "Elegant kitten heels for all day comfort.",
-    material: "Patent Leather",
-    colors: ["Black", "Nude"],
-    sizes: ["3-8 Set"],
-    occasion: "Office, Party"
-  },
-  {
-    id: 7,
-    name: "Kolhapuri Chappals",
-    category: "Ethnic",
-    image: "https://picsum.photos/id/133/300/300",
-    images: ["https://picsum.photos/id/133/600/600", "https://picsum.photos/id/160/600/600"],
-    moq: 50,
-    tiers: [
-      { min: 50, max: 99, price: 110 },
-      { min: 100, max: 199, price: 98 },
-      { min: 200, max: null, price: 85 }
-    ],
-    rating: 4.6,
-    reviews: 98,
-    stock: 520,
-    description: "Authentic handcrafted Kolhapuri chappals.",
-    material: "Leather",
-    colors: ["Brown", "Black"],
-    sizes: ["3-8 Set"],
-    occasion: "Ethnic, Casual"
-  },
-  {
-    id: 8,
-    name: "Wedge Heel Sandals",
-    category: "Sandals",
-    image: "https://picsum.photos/id/201/300/300",
-    images: ["https://picsum.photos/id/201/600/600", "https://picsum.photos/id/106/600/600"],
-    moq: 50,
-    tiers: [
-      { min: 50, max: 99, price: 165 },
-      { min: 100, max: 199, price: 150 },
-      { min: 200, max: null, price: 135 }
-    ],
-    rating: 4.1,
-    reviews: 67,
-    stock: 180,
-    description: "Stylish wedge sandals with ankle strap.",
-    material: "Suede",
-    colors: ["Tan", "Black"],
-    sizes: ["3-8 Set"],
-    occasion: "Casual, Outdoor"
-  }
-];
-
+import { INITIAL_PRODUCTS } from './data/products';
+import type { PricingTier, Product, CartItem } from './types';
+import ProductCard from './components/ProductCard';
 const WHATSAPP_NUMBER = "919876543210";
 
 function App() {
@@ -390,77 +189,7 @@ function App() {
     ));
   };
 
-  const ProductCard = ({ product }: { product: Product }) => {
-    const currentPrice = getPriceForQuantity(product.tiers, 50);
-    
-    return (
-      <div className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group">
-        <div className="relative">
-          <img 
-            src={product.image} 
-            alt={product.name} 
-            className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" 
-          />
-          {product.stock < 100 && (
-            <div className="absolute top-3 right-3 bg-red-500 text-white text-xs px-3 py-1 rounded-full font-medium">
-              Low Stock
-            </div>
-          )}
-          <div className="absolute top-3 left-3 bg-white/90 text-xs font-semibold px-3 py-1 rounded-xl flex items-center gap-1 shadow">
-            MOQ: {product.moq}
-          </div>
-        </div>
-        
-        <div className="p-5">
-          <div className="flex justify-between items-start mb-2">
-            <div>
-              <div className="font-semibold text-lg leading-tight text-gray-900">{product.name}</div>
-              <div className="text-xs text-gray-500 mt-0.5">{product.category}</div>
-            </div>
-            <div className="text-right">
-              <div className="text-emerald-600 font-bold text-lg">₹{currentPrice}</div>
-              <div className="text-[10px] text-gray-400 -mt-1">/pair</div>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-1 mb-4">
-            {renderStars(product.rating)}
-            <span className="text-xs text-gray-500 ml-1.5">({product.reviews})</span>
-          </div>
-
-          <div className="text-xs bg-gray-50 border border-gray-100 rounded-xl p-3 mb-5 space-y-1">
-            {product.tiers.map((tier, idx) => (
-              <div key={idx} className="flex justify-between text-[10px]">
-                <span className="text-gray-500">{tier.min}-{tier.max || '∞'} pairs</span>
-                <span className="font-medium text-gray-700">₹{tier.price}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex gap-3">
-            <button 
-              onClick={() => openProduct(product)}
-              className="flex-1 py-3 text-sm border border-gray-300 hover:bg-gray-50 rounded-2xl font-medium transition-colors"
-            >
-              View Details
-            </button>
-            <button 
-              onClick={() => {
-                setSelectedProduct(product);
-                setQuantity(product.moq);
-                setSelectedColor(product.colors[0]);
-                setSelectedSize(product.sizes[0]);
-                addToCart(product, product.moq, product.colors[0], product.sizes[0]);
-              }}
-              className="flex-1 py-3 bg-orange-500 hover:bg-orange-600 text-white text-sm rounded-2xl font-semibold transition-all active:scale-[0.985]"
-            >
-              Add to Cart
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  };
+ 
 
   return (
     <div className="min-h-screen bg-zinc-50 font-sans">
@@ -665,7 +394,16 @@ function App() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {products.slice(0, 4).map(product => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard
+  key={product.id}
+  product={product}
+  getPriceForQuantity={getPriceForQuantity}
+  openProduct={openProduct}
+  addToCart={addToCart}
+  setSelectedProduct={setSelectedProduct}
+  setQuantity={setQuantity}
+  setSelectedColor={setSelectedColor}
+  setSelectedSize={setSelectedSize}/>
                   ))}
                 </div>
               </div>
@@ -778,7 +516,17 @@ function App() {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                   {filteredProducts.map(product => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard
+  key={product.id}
+  product={product}
+  getPriceForQuantity={getPriceForQuantity}
+  openProduct={openProduct}
+  addToCart={addToCart}
+  setSelectedProduct={setSelectedProduct}
+  setQuantity={setQuantity}
+  setSelectedColor={setSelectedColor}
+  setSelectedSize={setSelectedSize}
+/>
                   ))}
                 </div>
                 
